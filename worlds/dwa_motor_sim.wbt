@@ -1,0 +1,578 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/robotis/turtlebot/protos/TurtleBot3Burger.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/PlasticFruitBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/Pedestrian.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  fieldOfView 0.78
+  orientation -0.1933616085760806 0.08745047300155871 0.9772224429988673 2.6081445941457924
+  position 56.71741125089829 -58.446384250092045 21.1496019591212
+  follow "dwa_robot"
+  followSmoothness 0
+}
+Background {
+  skyColor [
+    0.74 0.82 0.92
+  ]
+}
+DirectionalLight {
+  direction -0.5 -1 -0.4
+  intensity 1.8
+}
+DEF FLOOR Solid {
+  translation 0 0 -0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.72 0.72 0.68
+        roughness 0.75
+      }
+      geometry Box {
+        size 64 64 0.02
+      }
+    }
+  ]
+  name "floor"
+  boundingObject Box {
+    size 64 64 0.02
+  }
+}
+DEF BOTTOM_ROAD Solid {
+  translation 0 -30.5 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.8 0.05
+        roughness 0.82
+      }
+      geometry Box {
+        size 64 3 0.004
+      }
+    }
+  ]
+  name "bottom_road"
+}
+DEF RAIL_01 Solid {
+  translation -31.75 -4 0.009
+  children [
+    Shape {
+      appearance DEF RAIL_APPEARANCE PBRAppearance {
+        baseColor 0.5 0.5 0.46
+        roughness 0.62
+        metalness 0.25
+      }
+      geometry DEF RAIL_BOX Box {
+        size 0.5 50 0.01
+      }
+    }
+  ]
+  name "rail_01"
+}
+DEF RAIL_02 Solid {
+  translation -30.122 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_02"
+}
+DEF RAIL_03 Solid {
+  translation -28.494 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_03"
+}
+DEF RAIL_04 Solid {
+  translation -26.865 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_04"
+}
+DEF RAIL_05 Solid {
+  translation -25.237 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_05"
+}
+DEF RAIL_06 Solid {
+  translation -23.609 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_06"
+}
+DEF RAIL_07 Solid {
+  translation -21.981 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_07"
+}
+DEF RAIL_08 Solid {
+  translation -20.353 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_08"
+}
+DEF RAIL_09 Solid {
+  translation -18.724 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_09"
+}
+DEF RAIL_10 Solid {
+  translation -17.096 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_10"
+}
+DEF RAIL_11 Solid {
+  translation -15.468 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_11"
+}
+DEF RAIL_12 Solid {
+  translation -13.84 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_12"
+}
+DEF RAIL_13 Solid {
+  translation -12.212 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_13"
+}
+DEF RAIL_14 Solid {
+  translation -10.583 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_14"
+}
+DEF RAIL_15 Solid {
+  translation -8.955 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_15"
+}
+DEF RAIL_16 Solid {
+  translation -7.327 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_16"
+}
+DEF RAIL_17 Solid {
+  translation -5.699 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_17"
+}
+DEF RAIL_18 Solid {
+  translation -4.071 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_18"
+}
+DEF RAIL_19 Solid {
+  translation -2.442 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_19"
+}
+DEF RAIL_20 Solid {
+  translation -0.814 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_20"
+}
+DEF RAIL_21 Solid {
+  translation 0.814 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_21"
+}
+DEF RAIL_22 Solid {
+  translation 2.442 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_22"
+}
+DEF RAIL_23 Solid {
+  translation 4.071 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_23"
+}
+DEF RAIL_24 Solid {
+  translation 5.699 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_24"
+}
+DEF RAIL_25 Solid {
+  translation 7.327 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_25"
+}
+DEF RAIL_26 Solid {
+  translation 8.955 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_26"
+}
+DEF RAIL_27 Solid {
+  translation 10.583 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_27"
+}
+DEF RAIL_28 Solid {
+  translation 12.212 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_28"
+}
+DEF RAIL_29 Solid {
+  translation 13.84 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_29"
+}
+DEF RAIL_30 Solid {
+  translation 15.468 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_30"
+}
+DEF RAIL_31 Solid {
+  translation 17.096 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_31"
+}
+DEF RAIL_32 Solid {
+  translation 18.724 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_32"
+}
+DEF RAIL_33 Solid {
+  translation 20.353 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_33"
+}
+DEF RAIL_34 Solid {
+  translation 21.981 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_34"
+}
+DEF RAIL_35 Solid {
+  translation 23.609 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_35"
+}
+DEF RAIL_36 Solid {
+  translation 25.237 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_36"
+}
+DEF RAIL_37 Solid {
+  translation 26.865 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_37"
+}
+DEF RAIL_38 Solid {
+  translation 28.494 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_38"
+}
+DEF RAIL_39 Solid {
+  translation 30.122 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_39"
+}
+DEF RAIL_40 Solid {
+  translation 31.75 -4 0.009
+  children [
+    Shape {
+      appearance USE RAIL_APPEARANCE
+      geometry USE RAIL_BOX
+    }
+  ]
+  name "rail_40"
+}
+PlasticFruitBox {
+  translation 6 -31.5 0
+}
+PlasticFruitBox {
+  name "plastic fruit box(1)"
+  translation 6 -31.5 0.2
+}
+DEF OBSTACLE_2 Solid {
+  translation 15 -31.25 0.3
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.42 0.7
+        roughness 0.6
+      }
+      geometry Box {
+        size 0.6 0.8 0.6
+      }
+    }
+  ]
+  name "obstacle_2"
+  boundingObject Box {
+    size 0.6 0.8 0.6
+  }
+}
+Pedestrian {
+  translation 11 -31 1.27
+  rotation 0 0 1 1.0471996938995747
+}
+DEF OBSTACLE_3 Solid {
+  translation 22 -30.25 0.4
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.17 0.55 0.25
+        roughness 0.6
+      }
+      geometry Cylinder {
+        height 0.8
+        radius 0.35
+      }
+    }
+  ]
+  name "obstacle_3"
+  boundingObject Cylinder {
+    height 0.8
+    radius 0.35
+  }
+}
+DEF GOAL_MARKER Solid {
+  translation 30 -30.5 0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.05 0.8 0.35
+        roughness 0.5
+      }
+      geometry Cylinder {
+        height 0.02
+        radius 0.08
+      }
+    }
+  ]
+  name "goal_marker"
+}
+DEF DWA_ROBOT TurtleBot3Burger {
+  hidden position_0_0 135.95895818872924
+  hidden position_0_1 135.95794203176663
+  hidden position_0_2 3.023399036720282
+  hidden position2_0_2 0.19626007879145568
+  hidden position3_0_2 -1033.586934999689
+  hidden linearVelocity_0 0.21786911365826533 -0.0008172908689632077 8.820053474191424e-06
+  hidden angularVelocity_0 -2.7317598781076164e-05 0.0005261554860575223 0.025539406006057398
+  hidden rotation_8 0 -0.9999999999999999 0 3.841914569221661
+  hidden linearVelocity_8 0.21991042363614133 3.1178918362532896e-05 -6.349740341294929e-06
+  hidden angularVelocity_8 -0.0009376799813769613 6.67052599692254 0.02548056041024966
+  hidden rotation_9 0.3435290148561832 -2.110366269519278e-06 -0.9391420637728283 3.1415906936625504
+  hidden linearVelocity_9 0.2158190020966627 3.0034111600587106e-05 -1.0619447316570965e-05
+  hidden angularVelocity_9 -0.000914553147959182 6.533374694998605 0.02547133703843021
+  hidden rotation_10 -0.007287687827196216 0.9982191901910445 -0.05920589447401785 2.945850849441412
+  hidden linearVelocity_10 0.21785008132680428 -0.0020353406154942667 3.3558420468842056e-05
+  hidden angularVelocity_10 0.6018227637305211 64.41533258703872 -7.23762671517233e-14
+  translation 4.503221106079329 -30.49082937005535 -0.00024790614589612764
+  rotation -0.0018591174539289883 -0.9799341027080315 0.1993130653823214 0.004726749085088556
+  name "dwa_robot"
+  controller "dwa_controller"
+  supervisor TRUE
+  extensionSlot [
+    RangeFinder {
+      translation 0.1 0 0.32
+      rotation 0 0 1 0
+      name "depth camera"
+      fieldOfView 1.2
+      width 848
+      height 480
+      near 0.05
+      maxRange 3
+    }
+    Pose {
+      translation 0 0 0.32
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.18 0.18 0.2
+            roughness 0.55
+            metalness 0.05
+          }
+          geometry Box {
+            size 1.6 0.5 0.6
+          }
+        }
+      ]
+    }
+  ]
+}
